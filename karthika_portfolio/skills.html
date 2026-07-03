@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset = "UTF-8">
+        <meta name="viewport" content="width=device-width",initial-scale=1.0">
+        <title>Skills Section</title>
+        <style>
+            body{
+                margin: 0;
+                padding: 0;
+                font-family:'Poppins', sans-serif;
+                background: linear-gradient(to bottom, #f8f5ff, #ffffff);
+            }
+            .header{
+                background: linear-gradient(to right, #7f5af0, #9b7bff);;
+                color: white;
+                padding: 25px;
+                font-size: 35px;
+                text-align: center;
+                font-weight: bold;
+                letter-spacing: 2px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            }
+            .container{
+                display: flex;
+                flex-direction: row;
+                justify-content: space-evenly;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 30px;
+                padding:  60px 40px;
+
+            }
+            .cards{
+                background: white;
+                width: 220px;
+                padding: 25px;
+                border-radius: 20px;
+                box-shadow: 0 8px 20px rgba(127,90,240,0.15);
+                text-align: center;
+                transition: 0.3s ease;
+                border: 1px solid #ece6ff;
+            }
+            .cards{
+                width: auto;
+                height: 200px;
+                object-fit: cover;
+                border-radius: 10px;
+            }
+            .cards :hover{
+                transform:translateY(-8px);
+                box-shadow: 0 12px 25px rgba(127,90,240,0.25);
+            }
+            .cards h2{
+                color: #5b3cc4;
+                font-size: 22px;
+                margin-top: 10px;
+            }
+            .cards img{
+                width: 90px;
+                height: 90px;
+                object-fit: contain;
+                margin-bottom: 15px;
+            }
+
+        </style>
+    </head>
+    <body>
+        <div class="header"><strong>SKILLS</strong></div>
+
+        <div class="container">
+
+            <div class="cards">
+               <img src="/portfolio.html/java logo.png" alt="Java Logo">
+               <h2>JAVA</h2>
+            </div>
+            <div class="cards">
+               <img src="/portfolio.html/css logo.png" alt="CSS Logo">
+               <h2>CSS</h2>
+            </div>
+            <div class="cards">
+               <img src="/portfolio.html/html logo.png" alt="HTML Logo">
+               <h2>HTML</h2>
+            </div>
+            <div class="cards">
+               <img src="/portfolio.html/postgresql logo.png" alt="Postgresql Logo">
+               <h2>POSTGRESQL</h2>
+            </div>
+            <div class="cards">
+               <img src="/portfolio.html/figma logo.png" alt="Figma Logo">
+               <h2>FIGMA</h2>
+            </div>
+        </div>
+    </body>
+
+</html>

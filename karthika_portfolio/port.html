@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Karthika Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #000;
+      color: white;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: white;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+    }
+
+    .cursor-glow {
+      width: 320px;
+      height: 320px;
+      background: rgba(255, 46, 147, 0.15);
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(100px);
+      transform: translate(-50%, -50%);
+      z-index: -1;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 22px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #222;
+      z-index: 1000;
+    }
+
+    nav h1 {
+      color: #ff2e93;
+      font-size: 32px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 35px;
+      list-style: none;
+    }
+
+    nav ul li a {
+      color: #ccc;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #ff2e93;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 8%;
+    }
+
+    .hero-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .tag {
+      color: #ff2e93;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    .hero h2 {
+      font-size: 75px;
+      line-height: 1.2;
+    }
+
+    .hero h2 span {
+      color: #ff2e93;
+    }
+
+    .hero p {
+      margin-top: 25px;
+      color: #aaa;
+      line-height: 1.9;
+      font-size: 18px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 20px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 15px 32px;
+      border-radius: 18px;
+      transition: 0.4s;
+      font-weight: 500;
+    }
+
+    .pink-btn {
+      background: #ff2e93;
+    }
+
+    .pink-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 25px rgba(255, 46, 147, 0.4);
+    }
+
+    .outline-btn {
+      border: 1px solid #ff2e93;
+    }
+
+    .outline-btn:hover {
+      background: #ff2e93;
+      transform: translateY(-5px);
+    }
+
+    .hero-image {
+      margin-left: -40px;
+    }
+
+    .hero-image img {
+      width: 360px;
+      border-radius: 40px;
+      border: 1px solid #222;
+      box-shadow: 0 0 40px rgba(255, 46, 147, 0.2);
+      transition: 0.5s;
+      object-fit: cover;
+    }
+
+    .hero-image img:hover {
+      transform: scale(1.04);
+    }
+
+    section {
+      padding: 100px 8%;
+    }
+
+    .section-title {
+      color: #ff2e93;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .heading {
+      font-size: 50px;
+      margin-bottom: 50px;
+    }
+
+    .about-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .about-image img {
+      border-radius: 30px;
+      border: 1px solid #222;
+      height: 500px;
+      object-fit: cover;
+    }
+
+    .about-text {
+      color: #aaa;
+      line-height: 2;
+      font-size: 18px;
+    }
+
+    .timeline-section {
+      background: #0b0b0b;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 40px;
+      border-left: 2px solid #ff2e93;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 50px;
+    }
+
+    .timeline-dot {
+      width: 18px;
+      height: 18px;
+      background: #ff2e93;
+      border-radius: 50%;
+      position: absolute;
+      left: -50px;
+      top: 8px;
+      box-shadow: 0 0 20px #ff2e93;
+    }
+
+    .timeline-content {
+      background: #111;
+      border: 1px solid #222;
+      padding: 30px;
+      border-radius: 22px;
+      transition: 0.4s;
+    }
+
+    .timeline-content:hover {
+      transform: translateY(-8px);
+      border-color: #ff2e93;
+      box-shadow: 0 0 25px rgba(255, 46, 147, 0.2);
+    }
+
+    .timeline-content span {
+      color: #ff2e93;
+      font-size: 14px;
+      letter-spacing: 2px;
+    }
+
+    .timeline-content h3 {
+      margin-top: 10px;
+      margin-bottom: 15px;
+      font-size: 28px;
+    }
+
+    .timeline-content p {
+      color: #aaa;
+      line-height: 1.8;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+    }
+
+    .skill-card {
+      background: #111;
+      border: 1px solid #222;
+      padding: 40px;
+      text-align: center;
+      border-radius: 25px;
+      transition: 0.4s;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-10px);
+      border-color: #ff2e93;
+      box-shadow: 0 0 30px rgba(255, 46, 147, 0.2);
+    }
+
+    .skill-card img {
+      width: 70px;
+      height: 70px;
+      margin: auto;
+      margin-bottom: 20px;
+    }
+
+    .project-card {
+      background: #111;
+      border: 1px solid #222;
+      border-radius: 30px;
+      padding: 40px;
+      margin-bottom: 40px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      transition: 0.4s;
+    }
+
+    .project-card:hover {
+      border-color: #ff2e93;
+    }
+
+    .project-card img {
+      border-radius: 25px;
+      height: 320px;
+      object-fit: cover;
+    }
+
+    .project-card p {
+      color: #aaa;
+      line-height: 1.9;
+      margin-top: 20px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .tags span {
+      border: 1px solid #444;
+      padding: 8px 16px;
+      border-radius: 50px;
+      color: #ccc;
+      font-size: 14px;
+    }
+
+    .contact {
+      background: linear-gradient(to bottom, #000, #0b0b0b);
+    }
+
+    .contact-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+
+    .contact-card {
+      background: #111;
+      border: 1px solid #222;
+      padding: 40px;
+      border-radius: 25px;
+      transition: 0.4s;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-10px);
+      border-color: #ff2e93;
+    }
+
+    .contact-card h3 {
+      margin-bottom: 15px;
+      font-size: 24px;
+    }
+
+    .contact-card p {
+      color: #aaa;
+      line-height: 1.8;
+    }
+
+    .contact-form-container {
+      margin-top: 70px;
+      background: #111;
+      border: 1px solid #222;
+      padding: 50px;
+      border-radius: 35px;
+      box-shadow: 0 0 40px rgba(255, 46, 147, 0.1);
+    }
+
+    .form-title {
+      color: #ff2e93;
+      font-size: 35px;
+      margin-bottom: 35px;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      background: #0b0b0b;
+      border: 1px solid #222;
+      padding: 18px 20px;
+      border-radius: 18px;
+      color: white;
+      outline: none;
+      font-size: 16px;
+      transition: 0.3s;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: #ff2e93;
+      box-shadow: 0 0 15px rgba(255, 46, 147, 0.2);
+    }
+
+    .email-btn,
+    .whatsapp-btn {
+      padding: 15px 30px;
+      border-radius: 18px;
+      transition: 0.4s;
+      border: none;
+      color: white;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .email-btn {
+      background: #ff2e93;
+    }
+
+    .whatsapp-btn {
+      border: 1px solid #ff2e93;
+      background: transparent;
+    }
+
+    .email-btn:hover,
+    .whatsapp-btn:hover {
+      transform: translateY(-5px);
+    }
+
+    .whatsapp-btn:hover {
+      background: #ff2e93;
+    }
+
+    .social-links {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+
+    .social-card {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      background: #0b0b0b;
+      border: 1px solid #222;
+      padding: 18px 28px;
+      border-radius: 20px;
+      transition: 0.4s;
+    }
+
+    .social-card:hover {
+      transform: translateY(-8px);
+      border-color: #ff2e93;
+    }
+
+    .social-card img {
+      width: 35px;
+      height: 35px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      border-top: 1px solid #222;
+      color: #777;
+    }
+
+    @media(max-width:900px) {
+
+      .hero-container,
+      .about-container,
+      .project-card {
+        grid-template-columns: 1fr;
+        flex-direction: column;
+      }
+
+      .hero h2 {
+        font-size: 45px;
+      }
+
+      nav ul {
+        gap: 18px;
+        font-size: 14px;
+      }
+
+      .hero-image img {
+        width: 100%;
+      }
+
+      .heading {
+        font-size: 38px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="cursor-glow"></div>
+
+  <nav>
+
+    <h1>Karthika</h1>
+
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#timeline">Journey</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+  </nav>
+
+  <section class="hero">
+
+    <div class="hero-container">
+
+      <div>
+
+        <p class="tag">Frontend Developer</p>
+
+        <h2>
+          Hey, I'm
+          <span>Karthika</span>
+        </h2>
+
+        <p>
+          Passionate Computer Science graduate focused on creating
+          modern, responsive and user-friendly web applications.
+        </p>
+
+        <div class="hero-buttons">
+
+          <a href="#projects" class="btn pink-btn">
+            View Projects
+          </a>
+
+          <a href="resume.pdf" class="btn outline-btn" download>
+            Download Resume
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="hero-image">
+        <img src="hero.jpeg" alt="Karthika" width="500" height="500">
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="contact" id="contact">
+
+    <p class="section-title">Contact</p>
+
+    <h2 class="heading">
+      Let's Build Something Amazing Together ✨
+    </h2>
+
+    <div class="contact-box">
+
+      <div class="contact-card">
+        <h3>📧 Email</h3>
+        <p>
+          maheswarikarthika30@gmail.com
+        </p>
+      </div>
+
+      <div class="contact-card">
+        <h3>📞 Phone</h3>
+        <p>
+          +91 9943683439
+        </p>
+      </div>
+
+      <div class="contact-card">
+        <h3>📍 Location</h3>
+        <p>
+          Madurai, Tamil Nadu
+        </p>
+      </div>
+
+    </div>
+
+    <div class="contact-form-container">
+
+      <h3 class="form-title">
+        Contact Me
+      </h3>
+
+      <div class="form-buttons">
+
+        <a href="mailto:maheswarikarthika30@gmail.com" class="email-btn">
+          Email Me
+        </a>
+
+        <a href="https://wa.me/919943683439" target="_blank" class="whatsapp-btn">
+          WhatsApp Me
+        </a>
+
+      </div>
+
+      <div class="social-links">
+
+        <a href="https://github.com/karthika3010" target="_blank" class="social-card">
+
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg">
+
+          <span>GitHub</span>
+
+        </a>
+
+        <a href="https://www.linkedin.com/in/karthika-m-s-73b844356" target="_blank" class="social-card">
+
+          <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg">
+
+          <span>LinkedIn</span>
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <footer>
+    © 2026 Karthika Portfolio | All Rights Reserved
+  </footer>
+
+  <script>
+
+    const glow = document.querySelector(".cursor-glow");
+
+    document.addEventListener("mousemove", (e) => {
+
+      glow.style.left = e.clientX + "px";
+      glow.style.top = e.clientY + "px";
+
+    });
+
+  </script>
+
+</body>
+
+</html>

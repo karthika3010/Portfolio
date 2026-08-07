@@ -1,0 +1,22 @@
+:root{
+
+    --primary-color:#5B8DEF;
+    --secondary-color:#A9D6F5;
+
+    --background-color:#F8FAFC;
+    --card-color:#FFFFFF;
+
+    --heading-color:#1E293B;
+    --text-color:#64748B;
+
+    --border-color:#E2E8F0;
+
+    --shadow:0 10px 30px rgba(0,0,0,0.08);
+
+    --radius:16px;
+
+    --transition:0.3s ease;
+
+    --font-family:'Poppins',sans-serif;
+
+}
